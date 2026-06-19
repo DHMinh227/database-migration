@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASM Dashboard</title>
+    <meta name="description" content="External Attack Surface Management Dashboard">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>Mini ASM</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-assets"><i class="fa-solid fa-server"></i> Assets</a>
+                <a href="#" class="nav-item" id="nav-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h2 id="page-title">Assets Management</h2>
+                <button class="btn btn-primary" id="btn-add-asset">
+                    <i class="fa-solid fa-plus"></i> Add Asset
+                </button>
+            </header>
+
+            <div class="content-area" id="content-assets">
+                <!-- Assets Table -->
+                <div class="glass-card">
+                    <table class="assets-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Last Scan</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assets-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modals -->
+            <div class="modal-backdrop" id="modal-add">
+                <div class="glass-modal">
+                    <div class="modal-header">
+                        <h3>Add New Asset</h3>
+                        <button class="btn-close" onclick="closeModal('modal-add')"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <form id="form-add-asset">
+                        <div class="form-group">
+                            <label for="asset-name">Asset Name (Domain / IP)</label>
+                            <input type="text" id="asset-name" placeholder="e.g. google.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="asset-type">Asset Type</label>
+                            <select id="asset-type" required>
+                                <option value="domain">Domain</option>
+                                <option value="ip">IP Address</option>
+                                <option value="service">Service</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Create Asset</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="modal-backdrop" id="modal-scan">
+                <div class="glass-modal modal-lg">
+                    <div class="modal-header">
+                        <h3 id="scan-modal-title">Scan Asset</h3>
+                        <button class="btn-close" onclick="closeModal('modal-scan')"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="scan-controls">
+                        <select id="scan-type">
+                            <option value="port">Port Scan</option>
+                            <option value="ssl">SSL Scan</option>
+                            <option value="tech">Tech Stack Scan</option>
+                            <option value="ip">IP Info Scan</option>
+                        </select>
+                        <button class="btn btn-secondary" id="btn-start-scan">Start Scan</button>
+                    </div>
+                    <div class="scan-results-container">
+                        <h4>Recent Scan Results</h4>
+                        <div class="results-list" id="scan-results-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Toast Notifications -->
+            <div id="toast-container"></div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
